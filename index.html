@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dynamic Portfolio</title>
+    <title>ABIN BABY - Portfolio</title>
     <style>
         * {
             margin: 0;
@@ -17,7 +17,6 @@
             color: white;
             cursor: none;
             position: relative;
-            min-height: 100vh;
             background: #000;
         }
 
@@ -87,12 +86,8 @@
             object-fit: cover;
             animation: slideDown 1s ease, pulse 3s ease-in-out infinite 1s;
             box-shadow: 0 20px 60px rgba(100, 150, 255, 0.5);
-            background: radial-gradient(circle at 30% 30%, #4a90e2, #1a4f8a);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: block;
             margin: 0 auto;
-            font-size: 4rem;
             transition: transform 0.1s ease-out;
             will-change: transform;
             transform-style: preserve-3d;
@@ -117,7 +112,7 @@
         h1 {
             font-size: 3.5rem;
             font-weight: 700;
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
             animation: slideUp 1s ease 0.3s both;
             text-shadow: 0 10px 30px rgba(100, 150, 255, 0.6);
             transform-style: preserve-3d;
@@ -126,9 +121,25 @@
         .tagline {
             font-size: 1.3rem;
             opacity: 0.95;
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
             animation: slideUp 1s ease 0.5s both;
             text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .education {
+            font-size: 1rem;
+            opacity: 0.85;
+            margin-bottom: 0.5rem;
+            animation: slideUp 1s ease 0.6s both;
+            color: #6ab7ff;
+        }
+
+        .experience {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease 0.7s both;
+            color: #ffd700;
         }
 
         @keyframes slideUp {
@@ -148,7 +159,7 @@
             justify-content: center;
             flex-wrap: wrap;
             margin-bottom: 2rem;
-            animation: fadeIn 1s ease 0.7s both;
+            animation: fadeIn 1s ease 0.8s both;
             padding: 0 1rem;
         }
 
@@ -174,11 +185,72 @@
             to { opacity: 1; }
         }
 
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 1s ease 0.9s both;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            transform-style: preserve-3d;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .social-btn img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            transition: all 0.3s ease;
+        }
+
+        .social-btn.instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-btn.linkedin {
+            background: #0077b5;
+        }
+
+        .social-btn.github {
+            background: #333;
+        }
+
+        .social-btn.email {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) translateZ(20px) scale(1.15);
+            box-shadow: 0 10px 30px rgba(100, 150, 255, 0.6);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .social-btn:hover img {
+            filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+            transform: scale(1.1);
+        }
+
         .cta-buttons {
             display: flex;
             gap: 1rem;
             justify-content: center;
-            animation: fadeIn 1s ease 0.9s both;
+            animation: fadeIn 1s ease 1s both;
             flex-wrap: wrap;
             padding: 0 1rem;
         }
@@ -285,18 +357,24 @@
             
             h1 { font-size: 2.5rem; }
             .tagline { font-size: 1.1rem; }
-            .profile-img { width: 150px; height: 150px; font-size: 3rem; }
+            .education { font-size: 0.9rem; }
+            .experience { font-size: 0.85rem; }
+            .profile-img { width: 150px; height: 150px; }
             .skill-tag { font-size: 0.8rem; padding: 0.5rem 1rem; }
             .btn { padding: 0.8rem 1.5rem; font-size: 0.9rem; }
+            .social-btn { width: 50px; height: 50px; }
             .gyro-notice { bottom: 10px; right: 10px; font-size: 0.75rem; padding: 0.6rem 1rem; }
         }
 
         @media (max-width: 480px) {
             h1 { font-size: 2rem; }
             .tagline { font-size: 1rem; }
-            .profile-img { width: 120px; height: 120px; font-size: 2.5rem; }
+            .education { font-size: 0.85rem; }
+            .experience { font-size: 0.8rem; }
+            .profile-img { width: 120px; height: 120px; }
             .skills { gap: 0.5rem; }
             .cta-buttons { gap: 0.8rem; }
+            .social-buttons { gap: 0.8rem; }
         }
     </style>
 </head>
@@ -309,22 +387,39 @@
     <section class="hero">
         <div class="content" id="content">
             <div class="profile-container">
-                <div class="profile-img" id="profileImg">👨‍💻</div>
+                <img src="abyy.jpg" alt="ABIN BABY" class="profile-img" id="profileImg">
             </div>
             
             <h1 id="name">ABIN BABY</h1>
             <p class="tagline">Web Developer & Designer</p>
+            <p class="education">🎓 BTech CS Student | College of Engineering Chethala</p>
+            <p class="experience">⚡ Chief Social Officer @ IEDC.CEC</p>
             
             <div class="skills">
                 <span class="skill-tag">Web Development</span>
                 <span class="skill-tag">UI/UX Design</span>
                 <span class="skill-tag">Creative Coding</span>
-                <span class="skill-tag"></span>
+                <span class="skill-tag">Leadership</span>
+            </div>
+            
+            <div class="social-buttons">
+                <a href="https://instagram.com/yourprofile" class="social-btn instagram" target="_blank" title="Instagram">
+                    <img src="instagram-icon.png" alt="Instagram">
+                </a>
+                <a href="https://linkedin.com/in/yourprofile" class="social-btn linkedin" target="_blank" title="LinkedIn">
+                    <img src="linkedin-icon.png" alt="LinkedIn">
+                </a>
+                <a href="https://github.com/yourprofile" class="social-btn github" target="_blank" title="GitHub">
+                    <img src="github-icon.png" alt="GitHub">
+                </a>
+                <a href="mailto:your.email@example.com" class="social-btn email" title="Email">
+                    <img src="email-icon.png" alt="Email">
+                </a>
             </div>
             
             <div class="cta-buttons">
-                <a href="#" class="btn">View Projects</a>
-                <a href="#" class="btn">Contact Me</a>
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="#contact" class="btn">Contact Me</a>
             </div>
         </div>
         
@@ -651,7 +746,7 @@
             });
         });
 
-        const buttons = document.querySelectorAll('.btn');
+        const buttons = document.querySelectorAll('.btn, .social-btn');
         buttons.forEach(btn => {
             btn.addEventListener('mouseenter', () => {
                 cursor.style.width = '60px';
